@@ -11,15 +11,14 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo "Build Successful"
+                echo 'Build Successful'
             }
         }
 
         stage('Deploy') {
             steps {
-                bat 'mkdir C:\\deploy-folder'
-                bat 'copy index.html C:\\deploy-folder'
-                bat 'copy style.css C:\\deploy-folder'
+                bat 'if not exist C:\\deploy-folder mkdir C:\\deploy-folder'
+                bat 'xcopy /E /I /Y * C:\\deploy-folder'
             }
         }
 
